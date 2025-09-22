@@ -1,0 +1,62 @@
+# Filename: Makefile
+# Author: Olivier Sirol <czo@free.fr>
+# License: GPL-2.0 (http://www.gnu.org/copyleft)
+# File Created: 17 September 2025
+# Last Modified: Monday 22 September 2025, 10:36
+# Edit Time: 5:56:02
+# Description:
+#
+#       OpenWRT Makefile for msi
+#
+# Copyright: (C) 2025 Olivier Sirol <czo@free.fr>
+
+include $(TOPDIR)/rules.mk
+
+PKG_NAME:=msi-rutx
+PKG_VERSION:=4.2.4
+PKG_RELEASE:=1
+
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_URL_MSI:=https://github.com/EarthScope/msi.git
+PKG_SOURCE_VERSION_MSI:=03d0c73fe3e9beedee6a781110f4d34ee6ae8561
+PKG_SOURCE_SUBDIR:=$(PKG_NAME)-$(PKG_VERSION)
+PKG_LICENSE:=Apache-2.0
+PKG_LICENSE_FILES:=LICENSE
+PKG_MAINTAINER:=Olivier SIROL <czo@ipgp.fr>
+
+include $(INCLUDE_DIR)/package.mk
+
+define Package/msi-rutx
+	SECTION:=utils
+	CATEGORY:=Utilities
+	TITLE:=msi - miniSEED Inspector
+	URL:=https://www.earthscope.org/
+	DEPENDS:=+libcurl
+endef
+
+define Build/Prepare
+	echo "#############################################  $(PKG_BUILD_DIR)"
+	mkdir -p $(PKG_BUILD_DIR)
+	cd $(PKG_BUILD_DIR) && git clone $(PKG_SOURCE_URL_MSI) && cd msi && git checkout $(PKG_SOURCE_VERSION_MSI)
+endef
+
+TARGET_CFLAGS += -I$(STAGING_DIR)/usr/include
+# TARGET_LDFLAGS += -L$(STAGING_DIR)/usr/lib -lcurl
+
+define Build/Compile
+	@echo "#############################################  TARGET_CC: $(TARGET_CC)"
+	@echo "#############################################  TARGET_CFLAGS: $(TARGET_CFLAGS)"
+	@echo "#############################################  TARGET_LDFLAGS: $(TARGET_LDFLAGS)"
+	$(MAKE) -C $(PKG_BUILD_DIR)/msi CC="$(TARGET_CC)" CFLAGS="$(TARGET_CFLAGS)" LDFLAGS="$(TARGET_LDFLAGS)"
+endef
+
+define Package/msi-rutx/description
+	A general purpose tool for parsing miniSEED records.
+endef
+
+define Package/msi-rutx/install
+	$(INSTALL_DIR) $(1)/usr/bin
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/msi/msi $(1)/usr/bin/
+endef
+
+$(eval $(call BuildPackage,msi-rutx))
