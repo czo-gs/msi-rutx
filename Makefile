@@ -2,8 +2,8 @@
 # Author: Olivier Sirol <czo@free.fr>
 # License: GPL-2.0 (http://www.gnu.org/copyleft)
 # File Created: 17 September 2025
-# Last Modified: Monday 23 February 2026, 13:48
-# Edit Time: 6:02:06
+# Last Modified: Monday 23 February 2026, 14:02
+# Edit Time: 6:02:30
 # Description:
 #
 #       OpenWRT Makefile for msi
@@ -14,7 +14,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=msi-rutx
 PKG_VERSION:=4.2.4
-# PKG_RELEASE only with _sdk-X.XX.X if detected in pwd path
+# Add _sdk-X.XX.X to PKG_RELEASE only if it's detected in the pwd path
 PKG_RELEASE:=1$(shell pwd | grep -oP -- '-sdk-[0-9]+\.[0-9]+\.[0-9]+' | sed 's/-sdk-/_sdk-/')
 
 PKG_SOURCE_PROTO:=git
