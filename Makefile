@@ -2,19 +2,20 @@
 # Author: Olivier Sirol <czo@free.fr>
 # License: GPL-2.0 (http://www.gnu.org/copyleft)
 # File Created: 17 September 2025
-# Last Modified: Monday 22 September 2025, 10:36
-# Edit Time: 5:56:02
+# Last Modified: Monday 23 February 2026, 13:48
+# Edit Time: 6:02:06
 # Description:
 #
 #       OpenWRT Makefile for msi
 #
-# Copyright: (C) 2025 Olivier Sirol <czo@free.fr>
+# Copyright: (C) 2025, 2026 Olivier Sirol <czo@free.fr>
 
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=msi-rutx
 PKG_VERSION:=4.2.4
-PKG_RELEASE:=1
+# PKG_RELEASE only with _sdk-X.XX.X if detected in pwd path
+PKG_RELEASE:=1$(shell pwd | grep -oP -- '-sdk-[0-9]+\.[0-9]+\.[0-9]+' | sed 's/-sdk-/_sdk-/')
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL_MSI:=https://github.com/EarthScope/msi.git
