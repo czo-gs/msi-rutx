@@ -2,7 +2,9 @@
 
 Apache-2.0 License (http://www.apache.org/licenses/LICENSE-2.0)
 
-Copyright (C) 2025 Geoscope Team <geoscope-admin@ipgp.fr>
+Copyright (C) 2023 Chad Trabant, EarthScope Data Service
+
+Copyright (C) 2025, 2026 Geoscope Team <geoscope-admin@ipgp.fr>
 
 ## Building
 
@@ -13,7 +15,7 @@ get the sdk, untar it, then cd to it
     make toolchain/install
 
     cd feeds/packages/utils
-    git clone https://github.com/geoscopefr/msi-rutx
+    git clone https://github.com/czo-gs/msi-rutx
     cd ../../..
     ./scripts/feeds update -a
     ./scripts/feeds install msi-rutx
@@ -24,19 +26,28 @@ Then in `Utilities  --->` select msi-rutx `<*> msi-rutx`
     make package/msi-rutx/compile
     make package/index
 
-opkg .ipk are here `bin/packages/.../packages`
+opkg .ipk is a file like `bin/packages/arm_cortex-a7_neon-vfpv4/packages/msi-rutx_4.2.4-1_arm_cortex-a7_neon-vfpv4.ipk`
 
+## Install by Releases
 
-# msi - miniSEED Inspector
+You can get the release here: https://github.com/czo-gs/msi-rutx/releases
+
+Then copy this file to your router and install it:
+
+    opkg install /tmp/msi-rutx_4.2.4-1_arm_cortex-a7_neon-vfpv4.ipk
+
+## Original README
+
+## msi - miniSEED Inspector
 
 A general purpose tool for parsing miniSEED records.
 
-## Documentation
+### Documentation
 
 For usage infromation see the [msi manual](doc/msi.md) in the
 'doc' directory.
 
-## Downloading and building
+### Downloading and building
 
 The [releases](https://github.com/earthscope/msi/releases) area
 contains release versions.
@@ -46,7 +57,7 @@ In most environments a simple 'make' will build the program.
 The CC and CFLAGS environment variables can be used to configure
 the build parameters.
 
-## License
+### License
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
