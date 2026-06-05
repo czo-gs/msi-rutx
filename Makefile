@@ -2,8 +2,8 @@
 # Author: Olivier Sirol <czo@free.fr>
 # License: GPL-2.0 (http://www.gnu.org/copyleft)
 # File Created: 17 September 2025
-# Last Modified: Monday 23 February 2026, 14:02
-# Edit Time: 6:02:30
+# Last Modified: Friday 05 June 2026, 13:29
+# Edit Time: 6:03:13
 # Description:
 #
 #       OpenWRT Makefile for msi
@@ -12,7 +12,7 @@
 
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=msi-rutx
+PKG_NAME:=msi-rutos
 PKG_VERSION:=4.2.4
 # Add _sdk-X.XX.X to PKG_RELEASE only if it's detected in the pwd path
 PKG_RELEASE:=1$(shell pwd | grep -oP -- '-sdk-[0-9]+\.[0-9]+\.[0-9]+' | sed 's/-sdk-/_sdk-/')
@@ -27,7 +27,7 @@ PKG_MAINTAINER:=Olivier SIROL <czo@ipgp.fr>
 
 include $(INCLUDE_DIR)/package.mk
 
-define Package/msi-rutx
+define Package/msi-rutos
 	SECTION:=utils
 	CATEGORY:=Utilities
 	TITLE:=msi - miniSEED Inspector
@@ -51,13 +51,13 @@ define Build/Compile
 	$(MAKE) -C $(PKG_BUILD_DIR)/msi CC="$(TARGET_CC)" CFLAGS="$(TARGET_CFLAGS)" LDFLAGS="$(TARGET_LDFLAGS)"
 endef
 
-define Package/msi-rutx/description
+define Package/msi-rutos/description
 	A general purpose tool for parsing miniSEED records.
 endef
 
-define Package/msi-rutx/install
+define Package/msi-rutos/install
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/msi/msi $(1)/usr/bin/
 endef
 
-$(eval $(call BuildPackage,msi-rutx))
+$(eval $(call BuildPackage,msi-rutos))

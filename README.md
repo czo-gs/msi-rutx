@@ -1,4 +1,4 @@
-# msi - miniSEED Inspector for OpenWRT and RUTX
+# msi - miniSEED Inspector for OpenWRT and RutOS
 
 Apache-2.0 License (http://www.apache.org/licenses/LICENSE-2.0)
 
@@ -15,26 +15,26 @@ get the sdk, untar it, then cd to it
     make toolchain/install
 
     cd feeds/packages/utils
-    git clone https://github.com/czo-gs/msi-rutx
+    git clone https://github.com/czo-gs/msi-rutos
     cd ../../..
     ./scripts/feeds update -a
-    ./scripts/feeds install msi-rutx
+    ./scripts/feeds install msi-rutos
     make menuconfig
 
-Then in `Utilities  --->` select msi-rutx `<*> msi-rutx`
+Then in `Utilities  --->` select msi-rutos `<*> msi-rutos`
 
-    make package/msi-rutx/compile
+    make package/msi-rutos/compile
     make package/index
 
-opkg .ipk is a file like `bin/packages/arm_cortex-a7_neon-vfpv4/packages/msi-rutx_4.2.4-1_arm_cortex-a7_neon-vfpv4.ipk`
+opkg .ipk is a file like `bin/packages/arm_cortex-a7_neon-vfpv4/packages/msi-rutos_4.2.4-1_arm_cortex-a7_neon-vfpv4.ipk`
 
 ## Install by Releases
 
-You can get the release here: https://github.com/czo-gs/msi-rutx/releases
+You can get the release here: https://github.com/czo-gs/msi-rutos/releases
 
 Then copy this file to your router and install it:
 
-    opkg install /tmp/msi-rutx_4.2.4-1_arm_cortex-a7_neon-vfpv4.ipk
+    opkg install /tmp/msi-rutos_4.2.4-1_arm_cortex-a7_neon-vfpv4.ipk
 
 ## Original README
 
